@@ -8,11 +8,8 @@ Welcome to the PunchThemAll mod configuration guide! This page will help you und
 Configuration files for Punch Them All are located in the config/punchthemall folder within your Minecraft directory. By default, these files do not exist upon mod installation and must be created manually to define custom interactions in-game.
 
   To begin using PunchThemAll's custom interactions, follow these steps:
-
     - **Navigate to Configuration Folder**: Open your Minecraft directory and locate the `config` folder. Inside `config`, find or create a folder named `punchthemall`.
-
     - **Create Interaction Files**: Inside the `punchthemall` folder, create a new subfolder named `interactions`. This folder will house your JSON configuration files defining block interactions.
-
     - **Define Interactions**: Create new JSON files within the `interactions` folder to specify which blocks drop which items upon interaction. Use the provided template or example configurations to guide you.
 
 ### File Naming
