@@ -140,11 +140,11 @@ Here's an example configuration JSON file with explanations of each property:
   - `count`
     - **Type**: Optional
     - **Description**:  Number of items dropped
-    - **Values**: Integer `>0` (Default : `1`)
+    - **Values**: Integer `> 0` (Default : `1`)
   - `chance`
     - **Type**: Required
     - **Description**: Probability of the item dropping
-    - **Values**: Integer `>0`
+    - **Values**: Integer `> 0`
 - **Example**:
  ```json
   "drop_pool": [
