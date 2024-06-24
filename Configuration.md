@@ -73,43 +73,40 @@ Here's an example configuration JSON file with explanations of each property:
     - **Type**: Optional (Only if `item` is an item with durability)
     - **Description**: Specifies if the item takes damage during the interaction (Unbreaking works)
     - **Values**: `true` / `false`
+- **Example**: 
+  ```json
+  "interaction_hand": {
+    "hand": "main_hand",
+    "item": {
+      "item": "minecraft:diamond_pickaxe"
+    },
+    "damage": true
+  }
+  ```
 
-
-
-Example:
-json
-Copier le code
-"interaction_hand": {
-  "hand": "main_hand",
-  "item": {
-    "item": "minecraft:diamond_pickaxe"
-  },
-  "damage": true
-}
-interacted_block
-Description: Defines parameters related to the block interaction.
-Properties:
+### `interacted_block`
+- **Type**: Required
+- **Description**: Defines parameters related to the block interaction.
+- **Properties**:
 block_type: Type of block interaction (block, air, fluid).
 block_base: Base block to interact with, including optional NBT tags.
 block_decay (optional): Specifies block transformation parameters upon interaction.
-Examples:
-json
-Copier le code
-"interacted_block": {
-  "block_type": "block",
-  "block_base": {
-    "block": "minecraft:bedrock",
-    "nbt": {}
-  },
-  "block_decay": {
-    "decay_chance": 0.5,
-    "decay_type": "block",
-    "decay_base": {
-      "block": "minecraft:dirt",
-      "nbt": {}
+- **Example**:
+  ```json
+  "interacted_block": {
+    "block_type": "block",
+    "block_base": {
+      "block": "minecraft:bedrock"
+    },
+    "block_decay": {
+      "decay_chance": 0.5,
+      "decay_type": "block",
+      "decay_base": {
+        "block": "minecraft:dirt"
+      }
     }
   }
-}
+  ```
 drop_pool
 Description: List of items that can drop from the interaction.
 Properties:
@@ -126,9 +123,3 @@ Copier le code
     "chance": 10
   }
 ]
-Conclusion
-Configuring PunchThemAll allows you to create customized interactions and behaviors within Minecraft. Experiment with different configurations to create unique gameplay experiences!
-
-For more detailed documentation and examples, refer to the PunchThemAll Wiki.
-
-Happy configuring!
