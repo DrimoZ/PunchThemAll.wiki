@@ -1,4 +1,5 @@
 * [Home](Home)
 * [Configuration](Configuration)
+  * [Configuration Files](Configuration#configuration-files)
 * [Troubleshooting](Troubleshooting)
 * [Community](Community)
