@@ -2,16 +2,6 @@
 
 Welcome to the PunchThemAll troubleshooting guide. This page aims to help you resolve common issues encountered while using the mod.
 
-## Table of Contents
-
-1. [Installation Issues](#installation-issues)
-2. [Configuration Problems](#configuration-problems)
-3. [Interaction Not Working](#interaction-not-working)
-4. [Crashes and Errors](#crashes-and-errors)
-5. [Additional Support](#additional-support)
-
----
-
 ## Installation Issues
 
 ### Mod Not Loading
@@ -31,8 +21,6 @@ Welcome to the PunchThemAll troubleshooting guide. This page aims to help you re
 1. **Log Analysis:** Check the Forge log (`latest.log`) for specific error messages related to PunchThemAll.
 2. **Mod Dependencies:** Ensure all required dependencies for PunchThemAll are installed and up to date.
 3. **Mod Version:** Try updating PunchThemAll to the latest version compatible with your Minecraft environment.
-
----
 
 ## Configuration Problems
 
@@ -54,8 +42,6 @@ Welcome to the PunchThemAll troubleshooting guide. This page aims to help you re
 2. **Debugging Tools:** Use Minecraft debug tools or mod-specific logs to track interactions and check property values during gameplay.
 3. **Mod Updates:** Ensure you are using the latest version of PunchThemAll, as updates may resolve known issues with property handling.
 
----
-
 ## Interaction Not Working
 
 ### Block Interactions Not Triggering
@@ -75,8 +61,6 @@ Welcome to the PunchThemAll troubleshooting guide. This page aims to help you re
 1. **Hand Item Check:** Confirm that the `interaction_hand` property in your configurations correctly specifies the required item and hand (main hand, off hand).
 2. **Item Detection:** Debug the interaction code to ensure proper detection of items in the player's hand during interactions.
 3. **Item Existence:** Check Minecraft item registry and mod compatibility to ensure the specified items exist and are correctly referenced in your configurations.
-
----
 
 ## Crashes and Errors
 
