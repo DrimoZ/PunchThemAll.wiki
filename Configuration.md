@@ -64,8 +64,15 @@ Here's an example configuration JSON file with explanations of each property:
 #### 1. `hand`
 - **Type**: Required
 - **Description**: Specifies the hand used
-item (optional): Specific item required for the interaction.
-damage (optional): Specifies if the item can take damage.
+- **Values**: `main_hand` / `off_hand` / `any`
+#### 2. `item`
+- **Type**: Optional
+- **Description**: Specific item required for the interaction
+- **Values**: `{"item": "XXX"}` / `{"tag": "XXX"}`
+#### 3. `damage `
+- **Type**: Optional (Only if `item` is an item with durability)
+- **Description**: Specifies if the item takes damage during the interaction (Unbreaking works)
+- **Values**: `true` / `false`
 
 
 
