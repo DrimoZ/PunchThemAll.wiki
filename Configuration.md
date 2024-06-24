@@ -88,18 +88,30 @@ Here's an example configuration JSON file with explanations of each property:
 - **Type**: Required
 - **Description**: Defines parameters related to the block interaction.
 - **Properties**:
-  - `block_type` Type of block interaction (block, air, fluid).
+  - `block_type` Type of block interaction
     - **Type**: Required
     - **Description**: Type of block for the interaction
     - **Values**: `block` / `fluid` / `air`
   - `block_base`
     - **Type**: Required when `block_type` is `block` or `fluid` 
-    - **Description**: Base block to interact with, including optional NBT tags.
+    - **Description**: Base block to interact with, including optional NBT tags
+    - **Values**: `{"block": "XXX"}` / `{"fluid": "XXX"}`
   - `block_decay`
     - **Type**: Optional
-    - **Description**: Specific item required for the interaction
-
- (optional): Specifies block transformation parameters upon interaction.
+    - **Description**: Specifies block transformation parameters upon interaction
+    - **Properties**:
+      - `decay_chance` Type of block interaction
+        - **Type**: Required
+        - **Description**: Chance for Block Transformation
+        - **Value**: Double between `0` and `1`
+      - `decay_type` Type of block interaction
+        - **Type**: Required
+        - **Description**: Type of block for the interaction
+        - **Values**: `block` / `fluid` / `air`
+      - `decay_base`
+        - **Type**: Required when `decay_type` is `block` or `fluid` 
+        - **Description**: Base block to interact with, including optional NBT tags
+        - **Values**: `{"block": "XXX"}` / `{"fluid": "XXX"}`
 - **Example**:
   ```json
   "interacted_block": {
