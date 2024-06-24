@@ -3,7 +3,6 @@
 Welcome to the official PunchThenAll Wiki! 
 
 ## Table of Contents
-- [Getting Started](https://github.com/DrimoZ/PunchThemAll/wiki/Getting-Started)
-- [Customization](https://github.com/DrimoZ/PunchThemAll/wiki/Customization)
+- [Configuration](https://github.com/DrimoZ/PunchThemAll/wiki/Configuration)
 - [Troubleshooting](https://github.com/DrimoZ/PunchThemAll/wiki/Troubleshooting)
 - [Community](https://github.com/DrimoZ/PunchThemAll/wiki/Community)
