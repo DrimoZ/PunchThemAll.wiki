@@ -105,7 +105,7 @@ Here's an example configuration JSON file with explanations of each property:
     - **Values**: `{"block": "XXX"}` / `{"fluid": "XXX"}`
   - `block_decay`
     - **Type**: Optional
-    - **Description**: Specifies block transformation parameters upon interaction
+    - **Description**: Specifies parameters for block transformation upon interaction. When configured, this feature allows the block being interacted with to potentially transform into another block with a specified probability.
     - **Properties**:
       - `decay_chance` Type of block interaction
         - **Type**: Required
