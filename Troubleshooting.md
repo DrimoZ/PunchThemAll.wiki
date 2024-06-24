@@ -89,16 +89,12 @@ Welcome to the PunchThemAll troubleshooting guide. This page aims to help you re
 2. **Memory Allocation:** Verify that your Minecraft instance has sufficient memory allocated to prevent crashes during mod interactions.
 3. **Forge Updates:** Update Forge to the latest recommended version, as updates may include stability fixes for mod interactions.
 
----
 
-## Additional Support
+## Additional Help
 
-For additional support and community help, consider the following resources:
+If you encounter issues not listed here or need further assistance, please:
 
-- [PunchThemAll Wiki](link-to-wiki): Detailed documentation and examples.
-- Mod-specific forums and communities.
-- Developer contact information for direct assistance.
+- Join our [Discord server](https://discord.gg/b8ZutEfWyV) for community support.
+- Visit the [GitHub issues page](https://github.com/DrimoZ/PunchThemAll/issues) to report bugs or seek help from developers.
+- Check the [Community](Community) page for more ways to connect and get assistance.
 
-If you encounter persistent issues not covered in this guide, don't hesitate to seek help from the PunchThemAll community or the mod developers for personalized assistance.
-
----
