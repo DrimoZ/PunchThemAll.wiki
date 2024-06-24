@@ -128,19 +128,34 @@ Here's an example configuration JSON file with explanations of each property:
     }
   }
   ```
-drop_pool
-Description: List of items that can drop from the interaction.
-Properties:
-item: Item to drop (can be an item or tag).
-count (optional): Number of items dropped (default is 1).
-chance: Probability of the item dropping.
-Example:
-json
-Copier le code
-"drop_pool": [
-  {
-    "item": "minecraft:iron_ingot",
-    "count": 1,
-    "chance": 10
-  }
-]
+
+### `drop_pool`
+- **Type**: Required
+- **Description**: List of items that can drop from the interaction
+- **Properties**:
+  - `item` or `tag`
+    - **Type**: Required
+    - **Description**: Item to drop (Takes first item of Tag pool if tag provided)
+    - **Values**: `{"item": "XXX"}` / `{"tag": "XXX"}`
+  - `count`
+    - **Type**: Optional
+    - **Description**:  Number of items dropped
+    - **Values**: Integer `>0` (Default : `1`)
+  - `chance`
+    - **Type**: Required
+    - **Description**: Probability of the item dropping
+    - **Values**: Integer `>0`
+- **Example**:
+ ```json
+  "drop_pool": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 1,
+      "chance": 10
+    },
+    {
+      "tag": "minecraft:planks",
+      "chance": 10
+    }
+  ]
+  ```
