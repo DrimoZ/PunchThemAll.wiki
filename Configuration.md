@@ -39,10 +39,10 @@ Here's an example configuration JSON file with explanations of each property:
       "block": "minecraft:bedrock",
       "nbt": {}
     },
-    "block_decay": {
-      "decay_chance": 0.5,
-      "decay_type": "block",
-      "decay_base": {
+    "block_transformation": {
+      "transformation_chance": 0.5,
+      "transformation_type": "block",
+      "transformed_base": {
         "block": "minecraft:dirt",
         "nbt": {}
       }
