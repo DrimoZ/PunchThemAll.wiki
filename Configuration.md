@@ -103,19 +103,19 @@ Here's an example configuration JSON file with explanations of each property:
     - **Type**: Required when `block_type` is `block` or `fluid` 
     - **Description**: Base block to interact with, including optional NBT tags
     - **Values**: `{"block": "XXX"}` / `{"fluid": "XXX"}`
-  - `block_decay`
+  - `block_transformation`
     - **Type**: Optional
     - **Description**: Specifies parameters for block transformation upon interaction. When configured, this feature allows the block being interacted with to potentially transform into another block with a specified probability.
     - **Properties**:
-      - `decay_chance` Type of block interaction
+      - `transformation_chance` Type of block interaction
         - **Type**: Required
         - **Description**: Chance for Block Transformation
         - **Value**: Double between `0` and `1`
-      - `decay_type` Type of block interaction
+      - `transformation_type` Type of block interaction
         - **Type**: Required
         - **Description**: Type of block for the interaction
         - **Values**: `block` / `fluid` / `air`
-      - `decay_base`
+      - `transformed_base`
         - **Type**: Required when `decay_type` is `block` or `fluid` 
         - **Description**: Base block to interact with, including optional NBT tags
         - **Values**: `{"block": "XXX"}` / `{"fluid": "XXX"}`
@@ -126,10 +126,10 @@ Here's an example configuration JSON file with explanations of each property:
     "block_base": {
       "block": "minecraft:bedrock"
     },
-    "block_decay": {
-      "decay_chance": 0.5,
-      "decay_type": "block",
-      "decay_base": {
+    "block_transformation": {
+      "transformation_chance": 0.5,
+      "transformation_type": "block",
+      "transformed_base": {
         "block": "minecraft:dirt"
       }
     }
