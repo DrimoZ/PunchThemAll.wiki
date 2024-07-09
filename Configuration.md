@@ -17,11 +17,10 @@ This dossier is divided into two separate parts:
 - The `interactions` folder is empty for the moment. It will be in this folder that files in Json format will have to be added to create custom interactions with PunchThemAll.
 
 
-
-## Common Configs
+<h2 align="center" id="common">Common Configs</h2>
 *This part has not yet been implemented in the mod. The common configurations (`pta-common.toml` file) will be added in a future version of **PunchThemAll**.*
 
-## Custom Interactions
+<h2 id="interactions">Custom Interactions</h2>
 
 
 
