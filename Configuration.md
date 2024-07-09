@@ -28,63 +28,61 @@ This dossier is divided into two separate parts:
 <br><br>
 <h2 align="center" id="interactions">Custom Interactions</h2>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## Example Configuration
+<h3 align="center" id="interaction_model">Empty Interaction Model</h3>
 
 Here's an example configuration JSON file with explanations of each property:
 
 ```json
 {
-  "input_type": "right_click",
-  "interaction_hand": {
-    "hand": "main_hand",
+  "type": "",
+
+  "hand": {
+    "hand": "",
     "item": {
-      "item": "minecraft:diamond_pickaxe"
-    },
-    "damage": true
-  },
-  "interacted_block": {
-    "block_type": "block",
-    "block_base": {
-      "block": "minecraft:bedrock",
-      "nbt": {}
-    },
-    "block_transformation": {
-      "transformation_chance": 0.5,
-      "transformation_type": "block",
-      "transformed_base": {
-        "block": "minecraft:dirt",
-        "nbt": {}
+      "item": "", // Or tag
+      "nbt": {
+        "whitelist": {},
+        "blacklist": {}
       }
+    },
+    "consumable": false,
+    "damageable": false,
+    "chance": 0
+  },
+
+  "block": {
+    "block": "", // Or tag - fluid
+    "nbt": {
+      "whitelist": {},
+      "blacklist": {}
+    },
+    "state": {
+      "whitelist": {},
+      "blacklist": {}
     }
   },
-  "drop_pool": [
-    {
-      "item": "minecraft:iron_ingot",
-      "count": 1,
-      "chance": 10
-    }
-  ]
-}
+  
+  "transformation": {
+    "chance": 0,
+    "block": "", // Or fluid
+    "nbt": {},
+    "state": {}
+  },
+  
+  "pool": [
+     {
+       "item": "",  // Or tag
+       "chance": 0,
+       "min": 0,
+       "max": 0
+     },
+     {
+       "item": "minecraft:air",
+       "chance": 0,
+       "count": 0
+     }
+   ]
+ }
 ```
 
 ## Configuration Properties
