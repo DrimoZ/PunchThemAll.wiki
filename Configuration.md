@@ -1,6 +1,8 @@
 *Welcome to the PunchThemAll mod configuration guide! This page will help you understand how to configure interactions, where to place configuration files, provide examples, and detail each property used in the configuration.*
 
-<h1 id="overall">Overall Information</h1>
+***
+
+<h1 align="center" id="overall">Overall Information</h1>
 The configuration files for PunchThemAll are located in the `config/punchthemall` folder within your Minecraft directory. Initially, these files are not present when you download the mod. However, they will be automatically generated the first time you launch the game.
 
 This is what your config folder will look like once the game has been run at least once:
@@ -16,11 +18,12 @@ This dossier is divided into two separate parts:
 - The `pta-common.toml` file contains configuration properties that affect the operation of the entire mod. Once this file has been modified, you will need to restart the game completely for the changes to take effect.
 - The `interactions` folder is empty for the moment. It will be in this folder that files in Json format will have to be added to create custom interactions with PunchThemAll.
 
-
+<br><br>
 <h2 align="center" id="common">Common Configs</h2>
 *This part has not yet been implemented in the mod. The common configurations (`pta-common.toml` file) will be added in a future version of **PunchThemAll**.*
 
-<h2 id="interactions">Custom Interactions</h2>
+<br><br>
+<h2 align="center" id="interactions">Custom Interactions</h2>
 
 
 
