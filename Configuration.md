@@ -91,9 +91,9 @@ So here's a model showing **ALL** the properties that exist and are available : 
 
 <br>
 <h3 align="center" id="interaction_properties">Json Properties</h3>
-<h4 align="center" id="interaction_gné">GnéGnéGné</h4>
 
-## Configuration Properties
+
+
 ### `input_type`
 - **Type**: Required
 - **Description**: Type of player action required to trigger the interaction.
