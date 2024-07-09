@@ -32,7 +32,7 @@ This dossier is divided into two separate parts:
 
 All custom interactions must be created by adding a Json file to the `configs/punchthemall/interactions/` folder. This file must also follow a precise structure so that the mod recognises the interaction. 
 
-So here's a model showing ALL the different properties that exist and are available : <br>
+So here's a model showing **ALL** the properties that exist and are available : <br>
 
 *(It is important to note that some properties are not mandatory, as explained below, and should only be added if they are necessary for the interaction)*.
 
