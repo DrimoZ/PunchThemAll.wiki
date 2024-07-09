@@ -1,6 +1,8 @@
+<span>
 Welcome to the PunchThemAll mod configuration guide! This page will help you understand how to configure interactions, where to place configuration files, provide examples, and detail each property used in the configuration.
+</span>
 
-# General Configuration {#general-config}
+<h1 id="custom-id">My Great Heading</h3>
 
 
 
