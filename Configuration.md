@@ -1,6 +1,6 @@
 Welcome to the PunchThemAll mod configuration guide! This page will help you understand how to configure interactions, where to place configuration files, provide examples, and detail each property used in the configuration.
 
-# General Configuration (#general-config)
+# General Configuration {#general-config}
 
 
 
