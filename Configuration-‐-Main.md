@@ -14,13 +14,14 @@ Minecraft Directory/
 
 This dossier is divided into two separate parts: 
 - The `pta-common.toml` file contains configuration properties that affect the operation of the entire mod. Once this file has been modified, you will need to restart the game completely for the changes to take effect.
-- aze
+- The `interactions` folder is empty for the moment. It will be in this folder that files in Json format will have to be added to create custom interactions with PunchThemAll.
 
 
 
-# Common Configs
+## Common Configs
+*This part has not yet been implemented in the mod. The common configurations (`pta-common.toml` file) will be added in a future version of **PunchThemAll**.*
 
-# Custom Interactions
+## Custom Interactions
 
 
 
