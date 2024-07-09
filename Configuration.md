@@ -20,6 +20,7 @@ This dossier is divided into two separate parts:
 
 <br><br>
 <h2 align="center" id="common">Common Configs</h2>
+
 *This part has not yet been implemented in the mod. The common configurations (`pta-common.toml` file) will be added in a future version of **PunchThemAll**.*
 
 <br><br>
