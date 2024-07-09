@@ -1,6 +1,6 @@
 <div align="center">
 
-[Home](Home) | [Customization](Customization) | [Troubleshooting](Troubleshooting) | [Community](Community)
+[Home](Home) | [Configuration](Configuration) | [Troubleshooting](Troubleshooting) | [Community](Community)
 </div>
 
 ---
