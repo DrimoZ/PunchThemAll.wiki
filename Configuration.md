@@ -4,6 +4,8 @@
 
 <h1 align="center" id="overall">Overall Information</h1>
 The configuration files for PunchThemAll are located in the `config/punchthemall` folder within your Minecraft directory. Initially, these files are not present when you download the mod. However, they will be automatically generated the first time you launch the game.
+<br>
+<br>
 
 This is what your config folder will look like once the game has been run at least once:
 ```
