@@ -96,10 +96,10 @@ So here's a model showing **ALL** the properties that exist and are available : 
 |  Property Name  |  Description                                              |  Required  |        Allowed Values        |
 |:---------------:|:----------------------------------------------------------|:----------:|:----------------------------:|
 | `type`          | Type of player action required to trigger the interaction | true |  `right_click`<br>`shift_right_click`<br>`left_click`<br>`shift_left_click`
-| `hand`          | Defines the hand and item required for the interaction | true |  [Interaction Hand]()
-| `block`          | Defines parameters related to the block the player must interact with | false |  [Interacted Block]()
-| `transformation`          | Specifies parameters for block transformation upon interaction. When configured, this feature allows the block being interacted with to potentially transform into another block with a specified probability | false |  [Transformation]()
-| `pool`          | List of items that can drop from the interaction | false |  [Drop Pool]()
+| `hand`          | Defines the hand and item required for the interaction | true |  [Interaction Hand Wiki]()
+| `block`          | Defines parameters related to the block the player must interact with | false |  [Interacted Block Wiki]()
+| `transformation`          | Specifies parameters for block transformation upon interaction. When configured, this feature allows the block being interacted with to potentially transform into another block with a specified probability | false |  [Transformation Wiki]()
+| `pool`          | List of items that can drop from the interaction | false |  [Drop Pool Wiki]()
 
 ### `input_type`
 - **Type**: Required
