@@ -29,7 +29,7 @@ This folder is divided into two separate parts:
 <br><br>
 <h2 align="center" id="interactions">Custom Interactions</h2>
 
-<h3 align="center" id="interaction_model">Empty Interaction Model</h3>
+<h3 id="interaction_model">Empty Interaction Model</h3>
 
 All custom interactions must be created by adding a Json file to the `configs/punchthemall/interactions/` folder. This file must also follow a precise structure so that the mod recognises the interaction. 
 
@@ -91,9 +91,15 @@ So here's a model showing **ALL** the properties that exist and are available : 
 ```
 
 <br>
-<h3 align="center" id="interaction_properties">Json Properties</h3>
+<h3 id="interaction_properties">Json Properties</h3>
 
-
+|  Property Name  |  Description                                              |  Required  |        Allowed Values        |
+|:---------------:|:----------------------------------------------------------|:----------:|:----------------------------:|
+| `type`          | Type of player action required to trigger the interaction | true |  `right_click`<br>`shift_right_click`<br>`left_click`<br>`shift_left_click`
+| `hand`          | Defines the hand and item required for the interaction | true |  [Interaction Hand]()
+| `block`          | Defines parameters related to the block the player must interact with | false |  [Interacted Block]()
+| `transformation`          | Specifies parameters for block transformation upon interaction. When configured, this feature allows the block being interacted with to potentially transform into another block with a specified probability | false |  [Transformation]()
+| `pool`          | List of items that can drop from the interaction | false |  [Drop Pool]()
 
 ### `input_type`
 - **Type**: Required
