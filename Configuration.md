@@ -93,15 +93,15 @@ So here's a model showing **ALL** the properties that exist and are available : 
 <br>
 <h3 id="interaction_properties">Json Properties</h3>
 
-|  Property Name  |  Description                                              |  Required  |        Allowed Values        |
+|  Property Name  |  Description                                              |  Type      |        Allowed Values        |
 |:---------------:|:----------------------------------------------------------|:----------:|:----------------------------:|
-| `type`          | Type of player action required to trigger the interaction | true |  `right_click`<br>`shift_right_click`<br>`left_click`<br>`shift_left_click`
-| `hand`          | Defines the hand and item required for the interaction | true |  [Interaction Hand Wiki]()
-| `block`          | Defines parameters related to the block the player must interact with | false |  [Interacted Block Wiki]()
-| `transformation`          | Specifies parameters for block transformation upon interaction. When configured, this feature allows the block being interacted with to potentially transform into another block with a specified probability | false |  [Transformation Wiki]()
-| `pool`          | List of items that can drop from the interaction | false |  [Drop Pool Wiki]()
+| `type`          | Type of player action required to trigger the interaction | Required |  `right_click`<br>`shift_right_click`<br>`left_click`<br>`shift_left_click`
+| `hand`          | Defines the hand and item required for the interaction | Required |  [Interaction Hand Wiki]()
+| `block`          | Defines parameters related to the block the player must interact with | Optional |  [Interacted Block Wiki]()
+| `transformation`          | Specifies parameters for block transformation upon interaction. When configured, this feature allows the block being interacted with to potentially transform into another block with a specified probability | Optional |  [Transformation Wiki]()
+| `pool`          | List of items that can drop from the interaction | Optional |  [Drop Pool Wiki]()
 
-_Note : A property **must** absolutely be present when it has `Required` marked as `true`*_
+_Note : Optional properties can be removed from the model if not used for the interaction_
 
 ### `input_type`
 - **Type**: Required
