@@ -101,6 +101,8 @@ So here's a model showing **ALL** the properties that exist and are available : 
 | `transformation`          | Specifies parameters for block transformation upon interaction. When configured, this feature allows the block being interacted with to potentially transform into another block with a specified probability | false |  [Transformation Wiki]()
 | `pool`          | List of items that can drop from the interaction | false |  [Drop Pool Wiki]()
 
+_Note : A property **must** absolutely be present when it has `Required` marked as `true`*_
+
 ### `input_type`
 - **Type**: Required
 - **Description**: Type of player action required to trigger the interaction.
