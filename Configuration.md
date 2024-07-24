@@ -155,10 +155,62 @@ _Note : Optional properties can be removed from the model if not used for the in
  
 <h4 id="hand_details"><u>Hand Property</u></h4>
 
-### `input_type`
-- **Type**: Required
-- **Description**: Type of player action required to trigger the interaction.
-- **Values**: `right_click` / `shift_right_click` / `left_click` / `shift_left_click`
+ - **Type**: Optional
+ - **Description**: Defines the hand and item required for the interaction.
+ - **Properties**:
+    - `hand`
+      - **Type**: Required
+      - **Description**: Specifies the used hand
+      - **Values**: `main_hand` / `off_hand` / `any`
+    - `item`
+      - **Type**: Optional
+      - **Description**: Specific item required for the interaction
+      - **Values**: `{"item": "XXX"}` / `{"tag": "XXX"}`
+    - `damageable`
+      - **Type**: Optional (Only if `item` is an item with durability and `consumable` is not defined)
+      - **Description**: Specifies if the item takes damage during the interaction (Unbreaking works)
+      - **Values**: `true` / `false`
+    - `consumable`
+      - **Type**: Optional (Only if `damageable` is not defined)
+      - **Description**: Specifies if the item is consumed during the interaction
+      - **Values**: `true` / `false`
+ - **Example**:
+    - Any Hoe (item with tag `minecraft:hoes`) that has less than `500 Damages` and has `Unbreaking (level II to VII)` and `Fortune III` enchantments. The item will be damaged each interaction.
+    ```json
+    "hand": {
+      "hand": "off_hand",
+      "item": {
+        "tag": "minecraft:hoes",
+        "nbt": {
+          "whitelist": {
+            "Damage": {
+              "RangeTag": [0, 500]
+            },
+            "Enchantments": [
+              {
+                "lvl": {
+                  "RangeTag": [2s, 7s]
+                },
+                "id": "minecraft:unbreaking"
+              },
+              {
+                "lvl": 3s,
+                "id": "minecraft:fortune"
+              }
+            ]
+          },
+        }
+      },
+      "damageable": true
+    },
+    ```
+
+
+
+
+
+
+
 
 ### `interaction_hand`
 - **Type**: Optional
