@@ -96,7 +96,7 @@ So here's a model showing **ALL** the properties that exist and are available : 
 |   Property Name  |  Description                                              |  Type      |        Allowed Values        |
 |:----------------:|:----------------------------------------------------------|:----------:|:----------------------------:|
 | `type`           | Type of player action required to trigger the interaction | Required |  `right_click`<br>`shift_right_click`<br>`left_click`<br>`shift_left_click`
-| `damage`         | Defines whether the player is likely to take damage when performing the interaction | Optional |  [Damage Wiki]()
+| `damage`         | Defines whether the player is likely to take damage when performing the interaction | Optional |  [Damage Wiki](#Configuration)
 | `hunger`         | Defines whether the player is likely to consume food when performing the interaction | Optional |  [Hunger Wiki]()
 | `hand`           | Defines the hand and item required for the interaction | Optional |  [Interaction Hand Wiki]()
 | `block`          | Defines parameters related to the block the player must interact with | Optional |  [Interacted Block Wiki]()
@@ -121,6 +121,14 @@ _Note : Optional properties can be removed from the model if not used for the in
        - **Type**: Required
        - **Description**: Amount of life lost by the player
        - **Values**: Integer - Greater then `0`
+ - **Example**:
+    - _1 heart every interaction (100% Chance)_
+    ```json
+    "damage": {
+      "chance": 1.0,
+      "count": 1
+    },
+    ```
  
 <h4 id="hunger_details"><u>Hunger Property</u></h4>
 
@@ -135,6 +143,16 @@ _Note : Optional properties can be removed from the model if not used for the in
        - **Type**: Required
        - **Description**: Amount of food lost by the player
        - **Values**: Integer - Greater then `0`
+ - **Example**:
+    - _Between 2 and 8 food (50% Chance)_
+    ```json
+    "hunger": {
+      "chance": 0.5,
+      "min": 2,
+      "max": 8
+    },
+    ```
+
 
 ### `input_type`
 - **Type**: Required
