@@ -107,7 +107,7 @@ _Note : Optional properties can be removed from the model if not used for the in
 
 <br>
 <h3 align="center" id="properties_detail">Detailed Json Properties</h3>
-
+<br>
 <h4 id="damage_details"><u>Damage Property</u></h4>
 
  - **Type**: Optional
@@ -129,7 +129,7 @@ _Note : Optional properties can be removed from the model if not used for the in
       "count": 1
     },
     ```
- 
+<br>
 <h4 id="hunger_details"><u>Hunger Property</u></h4>
 
  - **Type**: Optional
@@ -152,7 +152,7 @@ _Note : Optional properties can be removed from the model if not used for the in
       "max": 8
     },
     ```
- 
+<br>
 <h4 id="hand_details"><u>Hand Property</u></h4>
 
  - **Type**: Optional
@@ -212,25 +212,24 @@ _Note : Optional properties can be removed from the model if not used for the in
       "damageable": true
     },
     ```
-
+<br>
 <h4 id="block_details"><u>Block Property</u></h4>
 
  - **Type**: Optional
  - **Description**: Defines parameters related to the block interaction.
  - **Properties**:
-    - `block` or `fluid` or `tag`
+    - `block` / `fluid` / `tag`
       - **Type**: Required
       - **Description**: Specifies the block to perform the interaction on.
       - **Values**: Any Block, Fluid or BlockTag - Using a Tag allows to use any block having that tag
     - `state`
       - **Type**: Optional
       - **Description**: Specifies the precise BlockStates the block has to have (Whitelist / Blacklist)
-      - **Values**: `{"whitelist": [...], "blacklist: [...]"}` - Any BlockState (Check [BlockStates Section]() for more information
+      - **Values**: `{"whitelist": [...], "blacklist: [...]"}` - Any BlockState (Check [BlockStates Section]() for more information)
     - `nbt`
       - **Type**: Optional
       - **Description**: Specifies the precise NBTs the block has to have (Whitelist / Blacklist)
-      - **Values**: `{"whitelist": [...], "blacklist: [...]"}` - Any NBTs (Check [NBTs Section]() for more information
-
+      - **Values**: `{"whitelist": [...], "blacklist: [...]"}` - Any NBTs (Check [NBTs Section]() for more information)
  - **Example**:
     - Fluix Stairs (from Applied Energistics 2 mod) with their base positioned on the lower half of the block.
     ```json
@@ -243,51 +242,67 @@ _Note : Optional properties can be removed from the model if not used for the in
       }
     },
     ```
+<br>
+<h4 id="tranfromation_details"><u>Transformation Property</u></h4>
 
-### `interacted_block`
-- **Type**: Required
-- **Description**: Defines parameters related to the block interaction.
-- **Properties**:
-  - `block_type` Type of block interaction
-    - **Type**: Required
-    - **Description**: Type of block for the interaction
-    - **Values**: `block` / `fluid` / `air`
-  - `block_base`
-    - **Type**: Required when `block_type` is `block` or `fluid` 
-    - **Description**: Base block to interact with, including optional NBT tags
-    - **Values**: `{"block": "XXX"}` / `{"fluid": "XXX"}`
-  - `block_transformation`
-    - **Type**: Optional
-    - **Description**: Specifies parameters for block transformation upon interaction. When configured, this feature allows the block being interacted with to potentially transform into another block with a specified probability.
-    - **Properties**:
-      - `transformation_chance` Type of block interaction
-        - **Type**: Required
-        - **Description**: Chance for Block Transformation
-        - **Value**: Double between `0` and `1`
-      - `transformation_type` Type of block interaction
-        - **Type**: Required
-        - **Description**: Type of block for the interaction
-        - **Values**: `block` / `fluid` / `air`
-      - `transformed_base`
-        - **Type**: Required when `decay_type` is `block` or `fluid` 
-        - **Description**: Base block to interact with, including optional NBT tags
-        - **Values**: `{"block": "XXX"}` / `{"fluid": "XXX"}`
-- **Example**:
-  ```json
-  "interacted_block": {
-    "block_type": "block",
-    "block_base": {
-      "block": "minecraft:bedrock"
+ - **Type**: Optional
+ - **Description**: Specifies parameters for block transformation upon interaction
+ - **Properties**:
+   - `chance`
+     - **Type**: Required
+     - **Description**: Chance for Block Transformation
+     - **Value**: Double (Decimal) - Between `0.0` _(never)_ and `1.0` _(always)_
+   - `block`
+      - **Type**: Required
+      - **Description**: Specifies the block to transform to.
+      - **Values**: Any Minecraft Block
+    - `state`
+      - **Type**: Optional
+      - **Description**: List of Blockstates the block will have
+      - **Values**: `[...]` - Any BlockState (Check [BlockStates Section]() for more information)
+    - `nbt`
+      - **Type**: Optional
+      - **Description**: List of NBTs the block will have
+      - **Values**: `[...]` - Any NBTs (Check [NBTs Section]() for more information)
+    - `sound`
+      - **Type**: Optional
+      - **Description**: Existing Sound name that will be played when transforming
+      - **Values**: Any Sound Id
+    - `particles`
+      - **Type**: Optional
+      - **Description**: Precise existing block the break particles will be copied
+      - **Values**: Any Block Id
+ - **Example**:
+    - 20% chance of transforming into a Crafting Table. Produces Diamond Block Particles and a Beacon activation when the block is transformed
+    ```json
+    "transformation": {
+      "chance": 0.2,
+      "block": "minecraft:crafting_table",
+      "particles": "minecraft:diamond_block",
+      "sound": "minecraft:block.beacon.activate"
     },
-    "block_transformation": {
-      "transformation_chance": 0.5,
-      "transformation_type": "block",
-      "transformed_base": {
-        "block": "minecraft:dirt"
-      }
-    }
-  }
-  ```
+    ```
+<br>
+<h4 id="pool_details"><u>Drop Pool Property</u></h4>
+
+ - **Type**: Optional
+ - **Description**: List of items that can drop from the interaction
+ - **Values**: `[...]` - List of Drop Items
+   - `item` / `tag`
+     - **Type**: Required
+     - **Description**: Item that will be dropped
+     - **Values**: Any Item or ItemTag - Using a Tag will drop one of the specified items
+   - `chance` : 
+     - **Type**: Required
+     - **Description**: Probability of the item dropping
+     - **Values**: Integer - Greater then `0` - Each Chance will be 
+   - `count` or `min` / `mix` : 
+     - **Type**: Required
+     - **Description**: Amount of item dropped
+     - **Values**: Integer - Greater then `0`
+
+
+
 
 ### `drop_pool`
 - **Type**: Required
