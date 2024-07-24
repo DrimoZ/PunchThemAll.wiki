@@ -102,7 +102,7 @@ So here's a model showing **ALL** the properties that exist and are available : 
    ]
  }
 ```
-*Remember to remove the unused properties*
+<div align=center><i>Remember to remove the unused properties</i></div>
 
 <br>
 <h3 id="main_properties">Main Json Properties</h3>
