@@ -125,6 +125,13 @@ _Note : Optional properties can be removed from the model if not used for the in
 
 <br>
 <h2 align="center" id="properties_detail">Detailed Json Properties</h2>
+
+<br>
+<h3 id="type_details"><u>Type Property</u></h3>
+
+ - **Type**: Required
+ - **Description**: Type of player action required to trigger the interaction
+ - **Values**: `right_click` / `shift_right_click` / `left_click` / `shift_left_click`
 <br>
 <h3 id="damage_details"><u>Damage Property</u></h3>
 
@@ -138,7 +145,7 @@ _Note : Optional properties can be removed from the model if not used for the in
     - `count` or `min` / `max` : 
        - **Type**: Required
        - **Description**: Amount of life lost by the player
-       - **Values**: Integer - Greater then `0`
+       - **Values**: Integer - Greater than `0`
  - **Example**:
     - _1 heart every interaction (100% Chance)_
     ```json
@@ -160,7 +167,7 @@ _Note : Optional properties can be removed from the model if not used for the in
     - `count` or `min` / `max` : 
        - **Type**: Required
        - **Description**: Amount of food lost by the player
-       - **Values**: Integer - Greater then `0`
+       - **Values**: Integer - Greater than `0`
  - **Example**:
     - _Between 2 and 8 food (50% Chance)_
     ```json
@@ -313,11 +320,11 @@ _Note : Optional properties can be removed from the model if not used for the in
    - `chance` : 
      - **Type**: Required
      - **Description**: Probability of the item dropping
-     - **Values**: Integer - Greater then `0` - Each Chance will be 
+     - **Values**: Integer - Greater than `0` - Each Chance will be 
    - `count` or `min` / `max` : 
      - **Type**: Required
      - **Description**: Amount of item dropped
-     - **Values**: Integer - Greater then `0`
+     - **Values**: Integer - Greater than `0`
  - **Example**:
    - 10% chance of dropping an Iron Ingot. 10% chance of dropping 1 to 10 plank. 80% chance of dropping nothing
    ```json
