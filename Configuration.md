@@ -122,6 +122,20 @@ _Note : Optional properties can be removed from the model if not used for the in
        - **Description**: Amount of life lost by the player
        - **Values**: Integer - Greater then `0`
  
+<h4 id="hunger_details"><u>Hunger Property</u></h4>
+
+ - **Type**: Optional
+ - **Description**: Defines whether the player is likely to consume food when performing the interaction
+ - **Properties**:
+    - `chance` : 
+       - **Type**: Required
+       - **Description**: Probability of the player consuming food
+       - **Values**: Double (Decimal) - Between `0.0` _(never)_ and `1.0` _(always)_
+    - `count` or `min` / `mix` : 
+       - **Type**: Required
+       - **Description**: Amount of food lost by the player
+       - **Values**: Integer - Greater then `0`
+
 ### `input_type`
 - **Type**: Required
 - **Description**: Type of player action required to trigger the interaction.
