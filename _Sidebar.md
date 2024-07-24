@@ -13,5 +13,8 @@
       * [Block Property](Configuration#block_details)
       * [Transformation Property](Configuration#tranfromation_details)
       * [Drop Pool Property](Configuration#pool_details)
+* [Examples](Examples)
+  * [Seeds from a Hoe](Examples#seeds_from_hoe)
+  * [Example 2](Examples#exemple_2)
 * [Troubleshooting](Troubleshooting)
 * [Community](Community)
