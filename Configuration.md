@@ -93,15 +93,17 @@ So here's a model showing **ALL** the properties that exist and are available : 
 <br>
 <h3 id="interaction_properties">Json Properties</h3>
 
-|  Property Name  |  Description                                              |  Type      |        Allowed Values        |
-|:---------------:|:----------------------------------------------------------|:----------:|:----------------------------:|
-| `type`          | Type of player action required to trigger the interaction | Required |  `right_click`<br>`shift_right_click`<br>`left_click`<br>`shift_left_click`
-| `hand`          | Defines the hand and item required for the interaction | Required |  [Interaction Hand Wiki]()
+|   Property Name  |  Description                                              |  Type      |        Allowed Values        |
+|:----------------:|:----------------------------------------------------------|:----------:|:----------------------------:|
+| `type`           | Type of player action required to trigger the interaction | Required |  `right_click`<br>`shift_right_click`<br>`left_click`<br>`shift_left_click`
+| `damage`         | Defines whether the player is likely to take damage when performing the interaction | Optional |  [Damage Wiki]()
+| `hunger`         | Defines whether the player is likely to consume food when performing the interaction | Optional |  [Hunger Wiki]()
+| `hand`           | Defines the hand and item required for the interaction | Optional |  [Interaction Hand Wiki]()
 | `block`          | Defines parameters related to the block the player must interact with | Optional |  [Interacted Block Wiki]()
-| `transformation`          | Specifies parameters for block transformation upon interaction. When configured, this feature allows the block being interacted with to potentially transform into another block with a specified probability | Optional |  [Transformation Wiki]()
+| `transformation` | Specifies parameters for block transformation upon interaction. When configured, this feature allows the block being interacted with to potentially transform into another block with a specified probability | Optional |  [Transformation Wiki]()
 | `pool`          | List of items that can drop from the interaction | Optional |  [Drop Pool Wiki]()
 
-_Note : Optional properties can be removed from the model if not used for the interaction_
+_Note : Optional properties can be removed from the model if not used for the interaction. An interaction only composed of a `type` won't work._
 
 ### `input_type`
 - **Type**: Required
