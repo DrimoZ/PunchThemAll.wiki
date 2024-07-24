@@ -96,8 +96,8 @@ So here's a model showing **ALL** the properties that exist and are available : 
 |   Property Name  |  Description                                              |  Type      |        Allowed Values        |
 |:----------------:|:----------------------------------------------------------|:----------:|:----------------------------:|
 | `type`           | Type of player action required to trigger the interaction | Required |  `right_click`<br>`shift_right_click`<br>`left_click`<br>`shift_left_click`
-| `damage`         | Defines whether the player is likely to take damage when performing the interaction | Optional |  [Damage Wiki](#Configuration)
-| `hunger`         | Defines whether the player is likely to consume food when performing the interaction | Optional |  [Hunger Wiki]()
+| `damage`         | Defines whether the player is likely to take damage when performing the interaction | Optional |  [Damage Wiki](Configuration#damage_details)
+| `hunger`         | Defines whether the player is likely to consume food when performing the interaction | Optional |  [Hunger Wiki](Configuration#hunger_details)
 | `hand`           | Defines the hand and item required for the interaction | Optional |  [Interaction Hand Wiki]()
 | `block`          | Defines parameters related to the block the player must interact with | Optional |  [Interacted Block Wiki]()
 | `transformation` | Specifies parameters for block transformation upon interaction. When configured, this feature allows the block being interacted with to potentially transform into another block with a specified probability | Optional |  [Transformation Wiki]()
