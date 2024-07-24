@@ -98,8 +98,8 @@ So here's a model showing **ALL** the properties that exist and are available : 
 | `type`           | Type of player action required to trigger the interaction | Required |  `right_click`<br>`shift_right_click`<br>`left_click`<br>`shift_left_click`
 | `damage`         | Defines whether the player is likely to take damage when performing the interaction | Optional |  [Damage Wiki](Configuration#damage_details)
 | `hunger`         | Defines whether the player is likely to consume food when performing the interaction | Optional |  [Hunger Wiki](Configuration#hunger_details)
-| `hand`           | Defines the hand and item required for the interaction | Optional |  [Interaction Hand Wiki](Configuration#hand_details)
-| `block`          | Defines parameters related to the block the player must interact with | Optional |  [Interacted Block Wiki](Configuration#block_details)
+| `hand`           | Defines the hand and item required for the interaction - If not defined, an empty hand is required to perform the interaction | Optional |  [Interaction Hand Wiki](Configuration#hand_details)
+| `block`          | Defines parameters related to the block the player must interact with - If not defined, interaction will take place in the air | Optional |  [Interacted Block Wiki](Configuration#block_details)
 | `transformation` | Specifies parameters for block transformation upon interaction. When configured, this feature allows the block being interacted with to potentially transform into another block with a specified probability | Optional |  [Transformation Wiki](Configuration#transformation_details)
 | `pool`          | List of items that can drop from the interaction | Optional |  [Drop Pool Wiki](Configuration#pool_details)
 
@@ -212,6 +212,7 @@ _Note : Optional properties can be removed from the model if not used for the in
       "damageable": true
     },
     ```
+
 <h4 id="block_details"><u>Block Property</u></h4>
 
  - **Type**: Optional
@@ -220,7 +221,7 @@ _Note : Optional properties can be removed from the model if not used for the in
     - `block` or `fluid` or `tag`
       - **Type**: Required
       - **Description**: Specifies the block to perform the interaction on.
-      - **Values**: Any Block, Fluid or BlockTag - - Using a Tag allows to use any block having that tag
+      - **Values**: Any Block, Fluid or BlockTag - Using a Tag allows to use any block having that tag
     - `state`
       - **Type**: Optional
       - **Description**: Specifies the precise BlockStates the block has to have (Whitelist / Blacklist)
