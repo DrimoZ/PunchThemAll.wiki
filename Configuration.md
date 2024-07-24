@@ -41,6 +41,17 @@ So here's a model showing **ALL** the properties that exist and are available : 
 {
   "type": "",
 
+  "damage": {
+    "chance": 0.0,
+    "count": 0
+  },
+
+  "hunger": {
+    "chance": 0.0,
+    "min": 0,
+    "max": 0,
+  },
+
   "hand": {
     "hand": "",
     "item": {
@@ -64,7 +75,9 @@ So here's a model showing **ALL** the properties that exist and are available : 
     "state": {
       "whitelist": {},
       "blacklist": {}
-    }
+    },
+    "sound": "",
+    "particles": ""
   },
   
   "transformation": {
@@ -89,6 +102,7 @@ So here's a model showing **ALL** the properties that exist and are available : 
    ]
  }
 ```
+*Remember to remove the unused properties*
 
 <br>
 <h3 id="main_properties">Main Json Properties</h3>
@@ -117,7 +131,7 @@ _Note : Optional properties can be removed from the model if not used for the in
        - **Type**: Required
        - **Description**: Probability of the player getting hurt
        - **Values**: Double (Decimal) - Between `0.0` _(never)_ and `1.0` _(always)_
-    - `count` or `min` / `mix` : 
+    - `count` or `min` / `max` : 
        - **Type**: Required
        - **Description**: Amount of life lost by the player
        - **Values**: Integer - Greater then `0`
@@ -139,7 +153,7 @@ _Note : Optional properties can be removed from the model if not used for the in
        - **Type**: Required
        - **Description**: Probability of the player consuming food
        - **Values**: Double (Decimal) - Between `0.0` _(never)_ and `1.0` _(always)_
-    - `count` or `min` / `mix` : 
+    - `count` or `min` / `max` : 
        - **Type**: Required
        - **Description**: Amount of food lost by the player
        - **Values**: Integer - Greater then `0`
@@ -291,46 +305,34 @@ _Note : Optional properties can be removed from the model if not used for the in
    - `item` / `tag`
      - **Type**: Required
      - **Description**: Item that will be dropped
-     - **Values**: Any Item or ItemTag - Using a Tag will drop one of the specified items
+     - **Values**: Any Item or ItemTag - Using a Tag will drop one of the specified items - `minecraft:air` will create empty rolls
    - `chance` : 
      - **Type**: Required
      - **Description**: Probability of the item dropping
      - **Values**: Integer - Greater then `0` - Each Chance will be 
-   - `count` or `min` / `mix` : 
+   - `count` or `min` / `max` : 
      - **Type**: Required
      - **Description**: Amount of item dropped
      - **Values**: Integer - Greater then `0`
-
-
-
-
-### `drop_pool`
-- **Type**: Required
-- **Description**: List of items that can drop from the interaction
-- **Properties**:
-  - `item` or `tag`
-    - **Type**: Required
-    - **Description**: Item to drop (Takes first item of Tag pool if tag provided)
-    - **Values**: `{"item": "XXX"}` / `{"tag": "XXX"}`
-  - `count`
-    - **Type**: Optional
-    - **Description**:  Number of items dropped
-    - **Values**: Integer `> 0` (Default : `1`)
-  - `chance`
-    - **Type**: Required
-    - **Description**: Probability of the item dropping
-    - **Values**: Integer `> 0`
-- **Example**:
- ```json
-  "drop_pool": [
-    {
-      "item": "minecraft:iron_ingot",
-      "count": 1,
-      "chance": 10
-    },
-    {
-      "tag": "minecraft:planks",
-      "chance": 10
-    }
-  ]
-  ```
+ - **Example**:
+   - 10% chance of dropping an Iron Ingot. 10% chance of dropping 1 to 10 plank. 80% chance of dropping nothing
+   ```json
+   "drop_pool": [
+     {
+       "item": "minecraft:air",
+       "count": 1,
+       "chance": 80
+     },
+     {
+       "item": "minecraft:iron_ingot",
+       "count": 1,
+       "chance": 10
+     },
+     {
+       "tag": "minecraft:planks",
+       "min": 1,
+       "max": 10,
+       "chance": 10
+     }
+   ]
+   ```
