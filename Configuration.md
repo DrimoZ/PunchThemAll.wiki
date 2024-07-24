@@ -91,7 +91,7 @@ So here's a model showing **ALL** the properties that exist and are available : 
 ```
 
 <br>
-<h3 id="interaction_properties">Json Properties</h3>
+<h3 id="main_properties">Main Json Properties</h3>
 
 |   Property Name  |  Description                                              |  Type      |        Allowed Values        |
 |:----------------:|:----------------------------------------------------------|:----------:|:----------------------------:|
@@ -105,6 +105,23 @@ So here's a model showing **ALL** the properties that exist and are available : 
 
 _Note : Optional properties can be removed from the model if not used for the interaction. An interaction only composed of a `type` won't work._
 
+<br>
+<h3 id="properties_detail">Detailed Json Properties</h3>
+
+<h4 id="damage_details"><u>Damage Property</u></h4>
+
+ - **Type**: Optional
+ - **Description**: Defines whether the player is likely to take damage when performing the interaction
+ - **Properties**:
+    - `chance` : 
+       - **Type**: Required
+       - **Description**: Probability of the player getting hurt
+       - **Values**: Double (Decimal) - Between `0.0` _(never)_ and `1.0` _(always)_
+    - `count` or `min` / `mix` : 
+       - **Type**: Required
+       - **Description**: Amount of life lost by the player
+       - **Values**: Integer - Greater then `0`
+ 
 ### `input_type`
 - **Type**: Required
 - **Description**: Type of player action required to trigger the interaction.
