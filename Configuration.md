@@ -165,7 +165,15 @@ _Note : Optional properties can be removed from the model if not used for the in
     - `item`
       - **Type**: Optional
       - **Description**: Specific item required for the interaction
-      - **Values**: `{"item": "XXX"}` / `{"tag": "XXX"}`
+      - **Properties**:
+        - `item` or `tag`
+          - **Type**: Required
+          - **Description**: Specific item/items required for the interaction
+          - **Values**: Existing Item or Tag - Using a Tag allows to use any item having that tag
+        - `nbt`
+          - **Type**: Optional
+          - **Description**: Specifies the used hand
+          - **Values**: Any NBTs (Check [NBT Section]() for more information
     - `damageable`
       - **Type**: Optional (Only if `item` is an item with durability and `consumable` is not defined)
       - **Description**: Specifies if the item takes damage during the interaction (Unbreaking works)
