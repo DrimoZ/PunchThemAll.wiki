@@ -172,8 +172,8 @@ _Note : Optional properties can be removed from the model if not used for the in
           - **Values**: Existing Item or Tag - Using a Tag allows to use any item having that tag
         - `nbt`
           - **Type**: Optional
-          - **Description**: Specifies the used hand
-          - **Values**: Any NBTs (Check [NBT Section]() for more information
+          - **Description**: Specifies the precise NBTs the item has to have (Whitelist / Blacklist)
+          - **Values**: `{"whitelist": [...], "blacklist: [...]"}` - Any NBTs (Check [NBT Section]() for more information
     - `damageable`
       - **Type**: Optional (Only if `item` is an item with durability and `consumable` is not defined)
       - **Description**: Specifies if the item takes damage during the interaction (Unbreaking works)
@@ -212,40 +212,36 @@ _Note : Optional properties can be removed from the model if not used for the in
       "damageable": true
     },
     ```
+<h4 id="block_details"><u>Block Property</u></h4>
 
+ - **Type**: Optional
+ - **Description**: Defines parameters related to the block interaction.
+ - **Properties**:
+    - `block` or `fluid` or `tag`
+      - **Type**: Required
+      - **Description**: Specifies the block to perform the interaction on.
+      - **Values**: Any Block, Fluid or BlockTag - - Using a Tag allows to use any block having that tag
+    - `state`
+      - **Type**: Optional
+      - **Description**: Specifies the precise BlockStates the block has to have (Whitelist / Blacklist)
+      - **Values**: `{"whitelist": [...], "blacklist: [...]"}` - Any BlockState (Check [BlockStates Section]() for more information
+    - `nbt`
+      - **Type**: Optional
+      - **Description**: Specifies the precise NBTs the block has to have (Whitelist / Blacklist)
+      - **Values**: `{"whitelist": [...], "blacklist: [...]"}` - Any NBTs (Check [NBTs Section]() for more information
 
-
-
-
-
-
-
-### `interaction_hand`
-- **Type**: Optional
-- **Description**: Defines the hand and item required for the interaction.
-- **Properties**:
-  - `hand`
-    - **Type**: Required
-    - **Description**: Specifies the hand used
-    - **Values**: `main_hand` / `off_hand` / `any`
-  - `item`
-    - **Type**: Optional
-    - **Description**: Specific item required for the interaction
-    - **Values**: `{"item": "XXX"}` / `{"tag": "XXX"}`
-  - `damage`
-    - **Type**: Optional (Only if `item` is an item with durability)
-    - **Description**: Specifies if the item takes damage during the interaction (Unbreaking works)
-    - **Values**: `true` / `false`
-- **Example**: 
-  ```json
-  "interaction_hand": {
-    "hand": "main_hand",
-    "item": {
-      "item": "minecraft:diamond_pickaxe"
+ - **Example**:
+    - Fluix Stairs (from Applied Energistics 2 mod) with their base positioned on the lower half of the block.
+    ```json
+    "block": {
+      "block": "ae2:fluix_stairs",
+      "state": {
+        "whitelist": {
+          "half" : "bottom"
+        }
+      }
     },
-    "damage": true
-  }
-  ```
+    ```
 
 ### `interacted_block`
 - **Type**: Required
