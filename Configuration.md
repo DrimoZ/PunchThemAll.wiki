@@ -22,14 +22,18 @@ This folder is divided into two separate parts:
 - The `interactions` folder is empty for the moment. It will be in this folder that files in Json format will have to be added to create custom interactions with PunchThemAll.
 
 <br><br>
-<h2 align="center" id="common">Common Configs</h2>
+<h1 align="center" id="common">Common Configs</h1>
 
 *This part has not yet been implemented in the mod. The common configurations (`pta-common.toml` file) will be added in a future version of **PunchThemAll**.*
 
 <br><br>
-<h2 align="center" id="interactions">Custom Interactions</h2>
+<h1 align="center" id="interactions">Custom Interactions</h1>
 
-<h3 id="interaction_model">Empty Interaction Model</h3>
+<div align="center">
+<i>PunchThemAll provides no interaction by default. Each mod user must create their own interactions based on this wiki and examples, according to their needs.</i>
+</div>
+
+<h2 align="center" id="interaction_model">Empty Interaction Model</h2>
 
 All custom interactions must be created by adding a Json file to the `configs/punchthemall/interactions/` folder. This file must also follow a precise structure so that the mod recognises the interaction. 
 
@@ -105,7 +109,7 @@ So here's a model showing **ALL** the properties that exist and are available : 
 <div align=center><i>Remember to remove the unused properties</i></div>
 
 <br>
-<h3 id="main_properties">Main Json Properties</h3>
+<h2 align="center" id="main_properties">Main Json Properties</h2>
 
 |   Property Name  |  Description                                              |  Type      |        Allowed Values        |
 |:----------------:|:----------------------------------------------------------|:----------:|:----------------------------:|
@@ -120,9 +124,9 @@ So here's a model showing **ALL** the properties that exist and are available : 
 _Note : Optional properties can be removed from the model if not used for the interaction. An interaction only composed of a `type` won't work._
 
 <br>
-<h3 align="center" id="properties_detail">Detailed Json Properties</h3>
+<h2 align="center" id="properties_detail">Detailed Json Properties</h2>
 <br>
-<h4 id="damage_details"><u>Damage Property</u></h4>
+<h3 id="damage_details"><u>Damage Property</u></h3>
 
  - **Type**: Optional
  - **Description**: Defines whether the player is likely to take damage when performing the interaction
@@ -144,7 +148,7 @@ _Note : Optional properties can be removed from the model if not used for the in
     },
     ```
 <br>
-<h4 id="hunger_details"><u>Hunger Property</u></h4>
+<h3 id="hunger_details"><u>Hunger Property</u></h3>
 
  - **Type**: Optional
  - **Description**: Defines whether the player is likely to consume food when performing the interaction
@@ -167,7 +171,7 @@ _Note : Optional properties can be removed from the model if not used for the in
     },
     ```
 <br>
-<h4 id="hand_details"><u>Hand Property</u></h4>
+<h3 id="hand_details"><u>Hand Property</u></h3>
 
  - **Type**: Optional
  - **Description**: Defines the hand and item required for the interaction.
@@ -227,7 +231,7 @@ _Note : Optional properties can be removed from the model if not used for the in
     },
     ```
 <br>
-<h4 id="block_details"><u>Block Property</u></h4>
+<h3 id="block_details"><u>Block Property</u></h3>
 
  - **Type**: Optional
  - **Description**: Defines parameters related to the block interaction.
@@ -257,7 +261,7 @@ _Note : Optional properties can be removed from the model if not used for the in
     },
     ```
 <br>
-<h4 id="tranfromation_details"><u>Transformation Property</u></h4>
+<h3 id="tranfromation_details"><u>Transformation Property</u></h3>
 
  - **Type**: Optional
  - **Description**: Specifies parameters for block transformation upon interaction
@@ -297,7 +301,7 @@ _Note : Optional properties can be removed from the model if not used for the in
     },
     ```
 <br>
-<h4 id="pool_details"><u>Drop Pool Property</u></h4>
+<h3 id="pool_details"><u>Drop Pool Property</u></h3>
 
  - **Type**: Optional
  - **Description**: List of items that can drop from the interaction
