@@ -106,7 +106,7 @@ So here's a model showing **ALL** the properties that exist and are available : 
 _Note : Optional properties can be removed from the model if not used for the interaction. An interaction only composed of a `type` won't work._
 
 <br>
-<h3 id="properties_detail">Detailed Json Properties</h3>
+<h3 align="center" id="properties_detail">Detailed Json Properties</h3>
 
 <h4 id="damage_details"><u>Damage Property</u></h4>
 
