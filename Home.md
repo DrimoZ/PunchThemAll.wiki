@@ -1,6 +1,8 @@
 # PunchThemAll
 
-Welcome to the official PunchThenAll Wiki! 
+*Welcome to the PunchThemAll mod configuration guide! This wiki will help you understand how to configure interactions, where to place configuration files, provide examples, and detail each property used in the configuration.*
+
+***
 
 ## Table of Contents
 - [Configuration](https://github.com/DrimoZ/PunchThemAll/wiki/Configuration)
