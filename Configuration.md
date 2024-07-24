@@ -98,10 +98,10 @@ So here's a model showing **ALL** the properties that exist and are available : 
 | `type`           | Type of player action required to trigger the interaction | Required |  `right_click`<br>`shift_right_click`<br>`left_click`<br>`shift_left_click`
 | `damage`         | Defines whether the player is likely to take damage when performing the interaction | Optional |  [Damage Wiki](Configuration#damage_details)
 | `hunger`         | Defines whether the player is likely to consume food when performing the interaction | Optional |  [Hunger Wiki](Configuration#hunger_details)
-| `hand`           | Defines the hand and item required for the interaction | Optional |  [Interaction Hand Wiki]()
-| `block`          | Defines parameters related to the block the player must interact with | Optional |  [Interacted Block Wiki]()
-| `transformation` | Specifies parameters for block transformation upon interaction. When configured, this feature allows the block being interacted with to potentially transform into another block with a specified probability | Optional |  [Transformation Wiki]()
-| `pool`          | List of items that can drop from the interaction | Optional |  [Drop Pool Wiki]()
+| `hand`           | Defines the hand and item required for the interaction | Optional |  [Interaction Hand Wiki](Configuration#hand_details)
+| `block`          | Defines parameters related to the block the player must interact with | Optional |  [Interacted Block Wiki](Configuration#block_details)
+| `transformation` | Specifies parameters for block transformation upon interaction. When configured, this feature allows the block being interacted with to potentially transform into another block with a specified probability | Optional |  [Transformation Wiki](Configuration#transformation_details)
+| `pool`          | List of items that can drop from the interaction | Optional |  [Drop Pool Wiki](Configuration#pool_details)
 
 _Note : Optional properties can be removed from the model if not used for the interaction. An interaction only composed of a `type` won't work._
 
@@ -152,7 +152,8 @@ _Note : Optional properties can be removed from the model if not used for the in
       "max": 8
     },
     ```
-
+ 
+<h4 id="hand_details"><u>Hand Property</u></h4>
 
 ### `input_type`
 - **Type**: Required
