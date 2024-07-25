@@ -198,7 +198,7 @@ _Note : Optional properties can be removed from the model if not used for the in
         - `nbt`
           - **Type**: Optional
           - **Description**: Specifies the precise NBTs the item has to have (Whitelist / Blacklist)
-          - **Values**: `{"whitelist": [...], "blacklist: [...]"}` - Any NBTs (Check [NBT Section]() for more information
+          - **Values**: `{"whitelist": {...}, "blacklist": {...}}` - Any NBTs (Check [NBT Section]() for more information
     - `damageable`
       - **Type**: Optional (Only if `item` is an item with durability and `consumable` is not defined)
       - **Description**: Specifies if the item takes damage during the interaction (Unbreaking works)
@@ -250,11 +250,11 @@ _Note : Optional properties can be removed from the model if not used for the in
     - `state`
       - **Type**: Optional
       - **Description**: Specifies the precise BlockStates the block has to have (Whitelist / Blacklist)
-      - **Values**: `{"whitelist": [...], "blacklist: [...]"}` - Any BlockState (Check [BlockStates Section]() for more information)
+      - **Values**: `{"whitelist": {...}, "blacklist": {...}}` - Any BlockState (Check [BlockStates Section]() for more information)
     - `nbt`
       - **Type**: Optional
       - **Description**: Specifies the precise NBTs the block has to have (Whitelist / Blacklist)
-      - **Values**: `{"whitelist": [...], "blacklist: [...]"}` - Any NBTs (Check [NBTs Section]() for more information)
+      - **Values**: `{"whitelist": {...}, "blacklist": {...}}` - Any NBTs (Check [NBTs Section]() for more information)
  - **Example**:
     - Fluix Stairs (from Applied Energistics 2 mod) with their base positioned on the lower half of the block.
     ```json
@@ -284,11 +284,11 @@ _Note : Optional properties can be removed from the model if not used for the in
     - `state`
       - **Type**: Optional
       - **Description**: List of Blockstates the block will have
-      - **Values**: `[...]` - Any BlockState (Check [BlockStates Section]() for more information)
+      - **Values**: `{...}` - Any BlockState (Check [BlockStates Section]() for more information)
     - `nbt`
       - **Type**: Optional
       - **Description**: List of NBTs the block will have
-      - **Values**: `[...]` - Any NBTs (Check [NBTs Section]() for more information)
+      - **Values**: `{...}` - Any NBTs (Check [NBTs Section]() for more information)
     - `sound`
       - **Type**: Optional
       - **Description**: Existing Sound name that will be played when transforming
