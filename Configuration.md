@@ -79,16 +79,16 @@ So here's a model showing **ALL** the properties that exist and are available : 
     "state": {
       "whitelist": {},
       "blacklist": {}
-    },
-    "sound": "",
-    "particles": ""
+    }
   },
   
   "transformation": {
     "chance": 0,
     "block": "", // Or fluid
     "nbt": {},
-    "state": {}
+    "state": {},
+    "sound": "",
+    "particles": ""
   },
   
   "pool": [
