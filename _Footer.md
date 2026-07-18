@@ -1,6 +1,6 @@
 <div align="center">
 
-[Home](Home) | [Configuration](Configuration) | [Troubleshooting](Troubleshooting) | [Community](Community)
+[Home](Home) | [Getting Started](Getting-Started) | [Interaction Format](Interaction-Format) | [Configuration](Configuration) | [Troubleshooting](Troubleshooting) | [Community](Community)
 </div>
 
 ---
@@ -11,8 +11,4 @@ We would like to thank our community for their support and contributions to Punc
 
 ### License
 
-PunchThemAll is licensed under [MIT License](https://opensource.org/licenses/MIT). See our [LICENSE](https://github.com/DrimoZ/PunchThemAll/blob/master/LICENSE) file for more details.
-
----
-
-© 2024 PunchThemAll. All rights reserved.
+PunchThemAll is free and open source under the [MIT License](https://opensource.org/licenses/MIT). See the [LICENSE](https://github.com/DrimoZ/PunchThemAll/blob/master/LICENSE) file for details.

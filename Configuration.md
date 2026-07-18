@@ -1,4 +1,9 @@
-*Welcome to the PunchThemAll mod configuration guide! This page will help you understand how to configure interactions, where to place configuration files, provide examples, and detail each property used in the configuration.*
+*Welcome to the PunchThemAll mod configuration guide! This page will help you understand where configuration files live, the global `pta-common.toml` options, and the (legacy) interaction JSON model.*
+
+> **Writing interactions?** Since **2.0.0**, the recommended format is **`schema_version: 2`**.
+> Start with the **[Getting Started](Getting-Started)** guide and the full
+> **[Interaction Format](Interaction-Format)** reference. The interaction model documented lower on
+> this page is the original (schema 1) format — it still works, but is deprecated.
 
 ***
 
@@ -24,7 +29,23 @@ This folder is divided into two separate parts:
 <br><br>
 <h1 align="center" id="common">Common Configs</h1>
 
-*This part has not yet been implemented in the mod. The common configurations (`pta-common.toml` file) will be added in a future version of **PunchThemAll**.*
+The `pta-common.toml` file controls global behaviour, grouped into sections. Most values are read
+live; loader options apply on `/reload` or world load. Highlights:
+
+| Section | Purpose | Key options |
+| --- | --- | --- |
+| `Interactions` | Global pipeline & gates | `enabled`, `cooldown_ticks`, `max_matches_per_click`, `cancel_vanilla_interaction`, `allow_left_click`, `allow_right_click`, `allow_block_interactions`, `allow_air_interactions`, `allow_fluid_interactions`, `allow_transformations` |
+| `Players` | Real/fake-player behaviour | `allow_fake_players`, `apply_cooldown_to_fake_players`, `apply_player_effects_to_fake_players`, `allow_player_damage`, `allow_food_consumption` |
+| `Drops` | Inventory insertion & world drops | `place_in_inventory`, `place_fake_player_drops_in_inventory`, `world_drop_offset`, `world_drop_velocity` |
+| `Loader` | JSON discovery | `load_from_datapacks`, `recursive_discovery`, `fail_fast`, `lowercase_generated_ids` |
+| `Debug` | Diagnostics | `log_loaded_interactions`, `log_skipped_interactions` |
+
+**Datapack loading (optional).** Set `Loader.load_from_datapacks = true` to also load interactions
+from `data/<namespace>/pta/interaction/*.json` inside datapacks, layered on top of the config folder
+(a datapack file overrides a config file with the same id) and synchronised to clients by vanilla.
+
+See the full, per-key reference with defaults and presets in
+[configuration.md](https://github.com/DrimoZ/PunchThemAll/blob/master/docs/configuration.md).
 
 <br><br>
 <h1 align="center" id="interactions">Custom Interactions</h1>

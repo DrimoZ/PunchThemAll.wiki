@@ -74,6 +74,33 @@ Welcome to the PunchThemAll troubleshooting guide. This page aims to help you re
 3. **Forge Updates:** Update Forge to the latest recommended version, as updates may include stability fixes for mod interactions.
 
 
+## PunchThemAll 2.0 quick fixes
+
+**A file doesn't load.**
+Check the log for `PunchThemAll - Incorrect Json format - <file> - <reason>`. Common causes: invalid
+JSON (a trailing comma, a missing quote), an unknown item/block id, or an unknown tag. Fix and
+`/reload`. Tip: keep `Loader.fail_fast = false` in production so one bad file doesn't stop the rest.
+
+**It loads but never triggers.**
+- Enable `Debug.log_skipped_interactions` in `pta-common.toml` to see why a click is skipped.
+- Make sure `type` matches how you click (sneaking or not; left vs right).
+- If you omitted `hand`, the interaction requires an **empty** hand.
+- Check any `conditions` (time/weather/biome/Y/light/food/XP) and the global gates
+  (`allow_left_click`, `allow_block_interactions`, …).
+- Remember the per-player cooldown (`Interactions.cooldown_ticks`).
+
+**A typed `nbt_predicate` never matches.**
+The tag is probably absent — e.g. a brand-new tool has no `Damage` tag until it is used. Loosen the
+predicate or match a tag that actually exists on the item.
+
+**JEI shows nothing / wrong recipes on a dedicated server.**
+The server syncs its interactions to clients on join and on `/reload`. Reconnect or `/reload` on the
+server. In single-player this is automatic.
+
+**A "legacy format" deprecation warning appears.**
+That file has no `schema_version` (or `1`). It still works, but consider migrating to
+`schema_version: 2` — see the migration table in [Interaction Format](Interaction-Format#legacy--v2-quick-reference).
+
 ## Additional Help
 
 If you encounter issues not listed here or need further assistance, please:
