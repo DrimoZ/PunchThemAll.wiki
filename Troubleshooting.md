@@ -1,111 +1,191 @@
-# PunchThemAll Troubleshooting Guide
+<!--
+  Generated from docs/troubleshooting.md by tools/sync-wiki.sh. Edit that file, not this page:
+  a hand edit here is lost the next time anyone runs the script.
+-->
 
-Welcome to the PunchThemAll troubleshooting guide. This page aims to help you resolve common issues encountered while using the mod.
+# Troubleshooting
 
-## Installation Issues
+Nothing happened when you clicked. This is the order to check things in, because it is the order that
+finds the problem fastest.
 
-### Mod Not Loading
+- [First: does it load at all?](#first-does-it-load-at-all)
+- [It loads, but nothing happens when I click](#it-loads-but-nothing-happens-when-i-click)
+- [The drops are wrong](#the-drops-are-wrong)
+- [The block does not change](#the-block-does-not-change)
+- [It works in singleplayer but not on my server](#it-works-in-singleplayer-but-not-on-my-server)
+- [Error messages, and what they mean](#error-messages-and-what-they-mean)
 
-**Problem:** PunchThemAll mod does not appear in the mod list when launching Minecraft.
+---
 
-**Solution:**
-1. **Check Mod Dependencies:** Ensure PunchThemAll mod is compatible with your Minecraft version and Forge version.
-2. **Correct Installation:** Verify that the mod JAR file is placed in the `mods` folder within your Minecraft directory.
-3. **Forge Version:** Make sure you are using the correct version of Forge that matches the mod requirements.
+## First: does it load at all?
 
-### Forge Mod Loader Errors
+**Open JEI or EMI and look in the Interaction category.** If your interaction is not there, it did not
+load — everything else is a waste of time until it does.
 
-**Problem:** Forge Mod Loader (FML) displays errors related to PunchThemAll during startup.
+Two exceptions: `"enabled": false` and `"hidden": true`. The first does not load; the second loads and
+fires but is deliberately kept out of the viewers.
 
-**Solution:**
-1. **Log Analysis:** Check the Forge log (`latest.log`) for specific error messages related to PunchThemAll.
-2. **Mod Dependencies:** Ensure all required dependencies for PunchThemAll are installed and up to date.
-3. **Mod Version:** Try updating PunchThemAll to the latest version compatible with your Minecraft environment.
+Then read the log. `/reload` and look for lines starting with:
 
-## Configuration Problems
+```
+PunchThemAll - Incorrect Json format - <id> - <field> - <reason>
+```
 
-### Invalid JSON Syntax
+They name the file, the field and the reason. Almost every load failure is one of:
 
-**Problem:** Error messages related to JSON syntax or missing properties when loading configurations.
+| Symptom in the log | Cause |
+| --- | --- |
+| `Unknown block <id>` | Typo, or the mod that adds it is not installed |
+| `Unknown or empty item tag` | The tag does not exist, or is empty in this pack |
+| `schema_version 1 is not supported` | An old file. This version reads `schema_version: 2` only |
+| `<field> - Unknown ...` | A value that is not one of the accepted words. The message lists them |
+| Nothing at all, and no entry in JEI | The file is not where the mod looks — see below |
 
-**Solution:**
-1. **JSON Validation:** Use online JSON validators or IDE plugins to validate your configuration files for syntax errors.
-2. **Property Requirements:** Refer to the mod documentation for required and optional properties in each configuration section.
-3. **Example Configurations:** Compare your configuration files with provided examples to ensure correct structure and property usage.
+**The path has to be exactly right:**
 
-### Incorrect Property Values
+```
+<world>/datapacks/<yourpack>/
+  pack.mcmeta
+  data/<namespace>/pta/interaction/<name>.json
+```
 
-**Problem:** Interactions or behaviors in-game do not match intended configurations.
+`pta/interaction`, singular, both of them. A file in `pta/interactions/` is silently invisible,
+because as far as the game is concerned it is not our data at all.
 
-**Solution:**
-1. **Property Check:** Double-check each property in your configuration files for accuracy, including item names, block types, and interaction types.
-2. **Debugging Tools:** Use Minecraft debug tools or mod-specific logs to track interactions and check property values during gameplay.
-3. **Mod Updates:** Ensure you are using the latest version of PunchThemAll, as updates may resolve known issues with property handling.
+Check `pack.mcmeta` too — a datapack with a `pack_format` the game rejects does not load, and the
+error mentions the pack rather than your interaction.
 
-## Interaction Not Working
+---
 
-### Block Interactions Not Triggering
+## It loads, but nothing happens when I click
 
-**Problem:** Player interactions with specific blocks do not trigger configured behaviors.
+**Turn on the debug log.** In `config/punchthemall/pta-common.toml`:
 
-**Solution:**
-1. **Block Registration:** Verify that the block types and names specified in your configurations match exactly with Minecraft block IDs.
-2. **Interaction Type:** Check the `input_type` property in your configurations to ensure it matches the player action triggering the interaction (e.g., right-click, left-click).
-3. **Event Handling:** Review mod-specific event handling code to ensure interactions are correctly registered and triggered in-game.
+```toml
+[PunchThemAll.Debug]
+    log_skipped_interactions = true
+```
 
-### Item Requirements Not Enforced
+From then on the log says which block was refused and why — out of range, occupied, vetoed, nothing
+to break, not loaded. This answers most of what follows without guessing.
 
-**Problem:** Players can trigger interactions without having the required item in hand.
+Then, in order of how often it turns out to be the cause:
 
-**Solution:**
-1. **Hand Item Check:** Confirm that the `interaction_hand` property in your configurations correctly specifies the required item and hand (main hand, off hand).
-2. **Item Detection:** Debug the interaction code to ensure proper detection of items in the player's hand during interactions.
-3. **Item Existence:** Check Minecraft item registry and mod compatibility to ensure the specified items exist and are correctly referenced in your configurations.
+**1. Sneaking.** `right_click` and `shift_right_click` are *different types*. An interaction written
+for one will never fire for the other. This is the single most common cause by a wide margin.
 
-## Crashes and Errors
+**2. The hand.** No `hand` block at all means "empty hand required" — holding anything then stops it.
+`hand.hand` of `main` will not match an item in the off hand.
 
-### Game Crashes When Interacting
+**3. Aim, for air interactions.** As soon as the crosshair is on a block within reach, the game sends
+a block interaction instead. Aim at the sky.
 
-**Problem:** Minecraft crashes or freezes when specific interactions are triggered.
+**4. Conditions.** Everything in `conditions` must hold at once. Check time, weather, Y range, light
+level, and food/XP. `conditions.neighbours` is easy to get wrong by one block — the offsets are
+relative to the block you clicked, not to you, unless you asked for `relative_to: "player"`.
 
-**Solution:**
-1. **Error Logs:** Examine crash reports (`crash-reports` folder) and Minecraft logs (`latest.log`) for error messages related to PunchThemAll interactions.
-2. **Memory Allocation:** Verify that your Minecraft instance has sufficient memory allocated to prevent crashes during mod interactions.
-3. **Forge Updates:** Update Forge to the latest recommended version, as updates may include stability fixes for mod interactions.
+**5. The config gates.** These switch off whole categories quietly:
 
+```toml
+[PunchThemAll.Interactions]
+    enabled = true
+    allow_left_click = true
+    allow_right_click = true
+    allow_block_interactions = true
+    allow_air_interactions = true
+    allow_fluid_interactions = true
+    allow_transformations = true
+    allow_offset_transformations = true
+```
 
-## PunchThemAll 2.0 quick fixes
+**6. The cooldown.** `cooldown_ticks` throttles how often one player can trigger anything. If you are
+clicking fast and only some clicks land, this is why.
 
-**A file doesn't load.**
-Check the log for `PunchThemAll - Incorrect Json format - <file> - <reason>`. Common causes: invalid
-JSON (a trailing comma, a missing quote), an unknown item/block id, or an unknown tag. Fix and
-`/reload`. Tip: keep `Loader.fail_fast = false` in production so one bad file doesn't stop the rest.
+**7. `requires_sneaking` fighting the type.** Setting `requires_sneaking: false` on a
+`shift_right_click` gives an interaction that can never match. The loader warns about exactly this
+at load time — read the log.
 
-**It loads but never triggers.**
-- Enable `Debug.log_skipped_interactions` in `pta-common.toml` to see why a click is skipped.
-- Make sure `type` matches how you click (sneaking or not; left vs right).
-- If you omitted `hand`, the interaction requires an **empty** hand.
-- Check any `conditions` (time/weather/biome/Y/light/food/XP) and the global gates
-  (`allow_left_click`, `allow_block_interactions`, …).
-- Remember the per-player cooldown (`Interactions.cooldown_ticks`).
+---
 
-**A typed `nbt_predicate` never matches.**
-The tag is probably absent — e.g. a brand-new tool has no `Damage` tag until it is used. Loosen the
-predicate or match a tag that actually exists on the item.
+## The drops are wrong
 
-**JEI shows nothing / wrong recipes on a dedicated server.**
-The server syncs its interactions to clients on join and on `/reload`. Reconnect or `/reload` on the
-server. In single-player this is automatic.
+**Nothing drops, most of the time.** Look for a `minecraft:air` entry in `rewards.weighted`. That is
+the idiomatic "nothing happened" filler, and it is probably carrying most of the weight.
 
-**A "legacy format" deprecation warning appears.**
-That file has no `schema_version` (or `1`). It still works, but consider migrating to
-`schema_version: 2` — see the migration table in [Interaction Format](Interaction-Format#legacy--v2-quick-reference).
+**The odds are not what I wrote.** Weights are relative, not percentages. `10` and `30` is a 25% / 75%
+split, not 10% and 30%.
 
-## Additional Help
+**I get too many items.** `rolls` draws the weighted pool that many times. `guaranteed` is given once
+on top, whatever `rolls` says.
 
-If you encounter issues not listed here or need further assistance, please:
+**Fortune does nothing.** It reads the enchantment from the **held** item, so an interaction with no
+hand requirement gets no bonus. The item has to be in the hand the interaction matched.
 
-- Join our [Discord server](https://discord.gg/b8ZutEfWyV) for community support.
-- Visit the [GitHub issues page](https://github.com/DrimoZ/PunchThemAll/issues) to report bugs or seek help from developers.
-- Check the [Community](Community) page for more ways to connect and get assistance.
+**The drops land somewhere unhelpful.** They appear at the interacted block by default. If the
+interaction is really acting elsewhere, move them with `rewards.at`.
 
+**The drops go straight into my inventory.** That is `Drops.place_in_inventory`, on by default.
+
+---
+
+## The block does not change
+
+**Check `chance`.** On a transformation it is the chance the *block changes* — not a drop chance.
+
+**Check `allow_transformations`**, then `allow_offset_transformations` if you used `at`. Disabling the
+second does **not** fall back to the clicked block; it skips the transformation.
+
+**A placed block vanishes a moment later.** It could not survive where it was put — a torch with
+nothing under it, for instance. Since 2.3.0 the placement is refused outright instead, with a line in
+the debug log.
+
+**`op: "break"` does nothing on bedrock.** Unbreakable blocks are refused for survival players.
+
+**Only some of a region changes.** Every block in a region is checked on its own, so `require`, or a
+block that cannot be replaced, will skip some and keep the rest. The debug log names each one.
+
+**A big region stops part-way.** `max_transformations_per_interaction` caps how many blocks one
+interaction may change — 64 by default. Note that an **existing config file keeps its old value**: if
+yours was written before 2.4.0 it still says 8.
+
+**Nothing happens near spawn, or in someone else's claim.** Protection is respected: claim mods can
+veto a transformation, and spawn protection applies. That is deliberate, and the debug log says
+`was vetoed`.
+
+**Two interactions match and only one transforms.** Any one block is changed at most once per click.
+They can act on different blocks, but not both on the same one.
+
+---
+
+## It works in singleplayer but not on my server
+
+- The datapack has to be on the **server**, in `<server>/world/datapacks/`. Clients do not need it.
+- The **config** is server-side too. A gate you turned on locally is not on for the server.
+- `/reload` on the server after changing files.
+- JEI and EMI show what the *server* sent them, so if a client sees an out-of-date list, it is the
+  server that is out of date.
+- A client without PunchThemAll can still join; it simply sees no PTA entries.
+
+---
+
+## Error messages, and what they mean
+
+| Message | Meaning |
+| --- | --- |
+| `Incorrect Json format - <id> - <field>` | The file loaded but one field was wrong. Only that field is dropped, not the whole pack |
+| `... resolved to nothing; treating target as air` | Every id or tag in a `match` failed to resolve. The interaction will not fire on anything |
+| `... names no block or fluid; requirement ignored` | A `require` that matches nothing. Write `match: ["minecraft:air"]` to require an empty destination |
+| `op place needs a block or fluid to place` | `op: "place"` without `into` |
+| `op break destroys the block and writes nothing; into is ignored` | Harmless, but the `into` is doing nothing |
+| `this interaction can never match` | `requires_sneaking` contradicts the type |
+| `reaches past max_transformation_offset` | The offset is further than the config allows |
+| `is not loaded` / `is outside the world height` | The destination is not somewhere the mod may write |
+| `cannot survive at` | `op: "place"` refused a destination where the block would pop |
+| `was vetoed` | A claim or protection mod refused it |
+| `another transformation already claimed` | Two entries aimed at the same block on one click |
+
+---
+
+If none of this explains it, the [example datapack](Examples) has a working file for every feature —
+start from one that works and change it towards what you wanted. If it still makes no sense, the
+[Discord and issue tracker](Community) are there.
