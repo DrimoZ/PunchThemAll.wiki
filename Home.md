@@ -25,7 +25,7 @@ Currently **Minecraft 1.21.1**, mod version **2.4.0**.
 
 - [Configuration](Configuration) — every `pta-common.toml` key, with presets
 - [Datapacks and Viewers](Datapacks-and-Viewers) — loading, ids, multiplayer sync, JEI and EMI
-- [Examples](Examples) — 68 runnable interactions, catalogued with what to click
+- [Examples](Examples) — 69 runnable interactions, catalogued with what to click
 - [Changelog](Changelog)
 - [Community](Community) — Discord, issues, CurseForge
 
