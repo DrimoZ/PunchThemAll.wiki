@@ -24,5 +24,6 @@
 * [Datapacks and Viewers](Datapacks-and-Viewers)
 * [Examples](Examples)
 * [Troubleshooting](Troubleshooting)
+* [Version Differences](Version-Differences)
 * [Changelog](Changelog)
 * [Community](Community)
